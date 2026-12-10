@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misiones de clase · Tecnología e Informática · Instituto Caldas</title>
+<meta name="description" content="Todas las misiones y casos de Tecnología e Informática del Instituto Caldas para los grados 5°, 6° y 7°.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Karla:wght@400;500;700&family=Oswald:wght@500;600&family=Courier+Prime:wght@400;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF6EE;
+    --paper:#FFFFFF;
+    --ink:#1F2A37;
+    --muted:#5E6B78;
+    --line:#E4DACA;
+    --orange:#EE7B22;
+    --orange-d:#C95F0E;
+    --orange-l:#FDE3CC;
+    --navy:#1F3A5A;
+    --teal:#2B8C8C;
+    --green:#4FA34A;
+    /* grado 5 */
+    --g5-paper:#FBF6EA; --g5-line:#D9C9A8; --g5-ink:#263445;
+    /* grado 6 */
+    --g6-ink:#1E1B18; --g6-slate:#D3DBE0; --g6-slate-d:#9AA9B3; --g6-note:#FFF4B8;
+    /* grado 7 */
+    --g7-bg:#141414; --g7-panel:#1D1D1B; --g7-line:#34342F; --g7-soft:#8A8A8A;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:'Karla',system-ui,sans-serif; font-size:17px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px}
+
+  /* ---------- barra superior ---------- */
+  .topbar{border-bottom:1px solid var(--line); background:var(--bg)}
+  .topbar .wrap{display:flex; align-items:center; justify-content:space-between; height:64px; gap:16px}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none}
+  .brand-mark{
+    width:38px; height:38px; border-radius:50%; background:var(--navy); color:#fff;
+    display:grid; place-items:center; font-family:'Baloo 2',sans-serif; font-weight:800; font-size:16px; letter-spacing:.5px;
+  }
+  .brand-text{font-weight:700; color:var(--navy); line-height:1.15; font-size:15px}
+  .brand-text small{display:block; font-weight:500; color:var(--muted); font-size:13px}
+  .hashtag{font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--orange-d); font-weight:600}
+
+  /* ---------- portada ---------- */
+  .hero{padding:56px 0 40px}
+  .hero .wrap{display:grid; grid-template-columns:1.05fr 1fr; gap:48px; align-items:center}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:13px;
+    color:var(--orange-d); background:var(--orange-l); padding:6px 12px; border-radius:999px; font-weight:600;
+  }
+  .eyebrow::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--orange)}
+  h1{
+    font-family:'Baloo 2',sans-serif; font-weight:800; color:var(--navy);
+    font-size:clamp(40px,5.4vw,66px); line-height:1; margin:18px 0 16px; letter-spacing:-.5px;
+  }
+  h1 em{font-style:normal; color:var(--orange)}
+  .lead{font-size:19px; color:var(--muted); max-width:520px; margin:0}
+
+  .doors{display:grid; gap:14px}
+  .door{
+    display:grid; grid-template-columns:78px 1fr auto; align-items:center; gap:18px;
+    padding:16px 20px 16px 16px; border-radius:var(--radius); text-decoration:none;
+    border:2px solid transparent; transition:transform .15s ease, box-shadow .15s ease;
+    cursor:pointer; text-align:left; font:inherit; width:100%;
+  }
+  .door:hover,.door:focus-visible{transform:translateY(-2px); box-shadow:0 10px 24px -14px rgba(31,42,55,.45); outline:none}
+  .door .num{
+    width:78px; height:78px; border-radius:14px; display:grid; place-items:center;
+    font-family:'Baloo 2',sans-serif; font-weight:800; font-size:40px; line-height:1;
+  }
+  .door .name{font-weight:700; font-size:18px; line-height:1.2}
+  .door .series{font-size:14px; opacity:.8}
+  .door .count{font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600; white-space:nowrap}
+  .door.g5{background:var(--g5-paper); border-color:var(--g5-line); color:var(--g5-ink)}
+  .door.g5 .num{background:var(--teal); color:#fff}
+  .door.g6{background:#fff; border-color:var(--g6-slate); color:var(--g6-ink)}
+  .door.g6 .num{background:var(--orange); color:#fff; font-family:'Oswald',sans-serif; font-weight:600}
+  .door.g6 .name{font-family:'Oswald',sans-serif; font-weight:500; text-transform:uppercase; letter-spacing:.5px}
+  .door.g7{background:var(--g7-bg); border-color:var(--g7-bg); color:#F2F2EE}
+  .door.g7 .num{background:#000; color:var(--orange); font-family:'JetBrains Mono',monospace; font-weight:600; font-size:34px; border:1px solid var(--g7-line)}
+  .door.g7 .name{font-family:'Space Grotesk',sans-serif}
+  .door.g7 .count{color:var(--orange)}
+
+  /* ---------- controles ---------- */
+  .controls{
+    position:sticky; top:0; z-index:10; background:rgba(250,246,238,.94);
+    backdrop-filter:saturate(1.2) blur(8px); -webkit-backdrop-filter:saturate(1.2) blur(8px);
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .controls .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px; padding-top:12px; padding-bottom:12px; flex-wrap:wrap}
+  .tabs{display:flex; gap:6px; background:#fff; border:1px solid var(--line); padding:4px; border-radius:999px}
+  .tab{
+    border:0; background:transparent; font:inherit; font-weight:700; font-size:15px; color:var(--muted);
+    padding:8px 16px; border-radius:999px; cursor:pointer;
+  }
+  .tab[aria-selected="true"]{background:var(--navy); color:#fff}
+  .tab:focus-visible{outline:3px solid var(--orange-l); outline-offset:1px}
+  .search{position:relative; flex:1; max-width:340px; min-width:220px}
+  .search input{
+    width:100%; font:inherit; font-size:15px; padding:10px 14px 10px 40px; border-radius:999px;
+    border:1px solid var(--line); background:#fff; color:var(--ink);
+  }
+  .search input:focus{outline:3px solid var(--orange-l); border-color:var(--orange)}
+  .search svg{position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--muted)}
+
+  /* ---------- secciones por grado ---------- */
+  main{padding:8px 0 72px}
+  .grade{padding-top:44px; scroll-margin-top:72px}
+  .grade-head{display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:22px; flex-wrap:wrap}
+  .grade-head .kicker{font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600; letter-spacing:.5px; text-transform:uppercase}
+  .grade-head h2{margin:4px 0 0; line-height:1.05}
+  .grade-head p{margin:6px 0 0; color:var(--muted); max-width:560px}
+
+  .group{margin-bottom:28px}
+  .group-title{display:flex; align-items:center; gap:12px; margin:0 0 14px; font-size:15px; font-weight:700}
+  .group-title::after{content:""; flex:1; height:1px; background:currentColor; opacity:.2}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:16px}
+  .card{
+    position:relative; display:flex; flex-direction:column; text-decoration:none; min-height:200px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .card:hover,.card:focus-visible{transform:translateY(-3px); outline:none}
+  .card .go{margin-top:auto; padding-top:16px; font-weight:700; font-size:14px; display:inline-flex; align-items:center; gap:6px}
+  .card .go svg{transition:transform .15s ease}
+  .card:hover .go svg{transform:translateX(3px)}
+  .card .topic{font-size:15px; margin:6px 0 0}
+
+  /* grado 5: cuaderno del explorador */
+  .grade.g5 .kicker{color:var(--teal)}
+  .grade.g5 h2{font-family:'Baloo 2',sans-serif; font-weight:800; font-size:40px; color:var(--navy)}
+  .grade.g5 .group-title{color:var(--teal); font-family:'Baloo 2',sans-serif; font-size:18px}
+  .g5 .card{
+    background:var(--g5-paper); border:2px solid var(--g5-line); border-radius:var(--radius);
+    padding:20px; color:var(--g5-ink);
+  }
+  .g5 .card:hover,.g5 .card:focus-visible{box-shadow:0 12px 26px -16px rgba(38,52,69,.5); border-color:var(--orange)}
+  .g5 .badge{
+    width:48px; height:48px; border-radius:50%; background:var(--orange); color:#fff;
+    display:grid; place-items:center; font-family:'Baloo 2',sans-serif; font-weight:800; font-size:18px; margin-bottom:14px;
+  }
+  .g5 .card h3{margin:0; font-family:'Baloo 2',sans-serif; font-weight:700; font-size:22px; line-height:1.15; color:var(--navy)}
+  .g5 .topic{color:var(--teal); font-weight:700}
+  .g5 .desc{margin:8px 0 0; font-size:15px; color:#4b5867}
+  .g5 .go{color:var(--orange-d)}
+
+  /* grado 6: expediente de detective */
+  .grade.g6 .kicker{color:var(--orange-d)}
+  .grade.g6 h2{font-family:'Oswald',sans-serif; font-weight:600; font-size:40px; text-transform:uppercase; letter-spacing:.5px; color:var(--g6-ink)}
+  .g6 .card{
+    background:#fff; border:1px solid var(--g6-slate); border-left:6px solid var(--orange);
+    border-radius:6px; padding:18px 20px 20px; color:var(--g6-ink);
+    background-image:linear-gradient(#E9EDF0 1px,transparent 1px),linear-gradient(90deg,#E9EDF0 1px,transparent 1px);
+    background-size:22px 22px; background-position:-1px -1px;
+  }
+  .g6 .card:hover,.g6 .card:focus-visible{box-shadow:0 12px 26px -16px rgba(30,27,24,.55)}
+  .g6 .case-no{
+    display:flex; justify-content:space-between; align-items:center; gap:8px;
+    font-family:'Courier Prime',monospace; font-size:13px; color:#5a5550; margin-bottom:12px;
+  }
+  .g6 .case-no b{color:var(--g6-ink); font-size:15px}
+  .g6 .stamp{
+    font-family:'Courier Prime',monospace; font-weight:700; font-size:11px; color:var(--orange-d);
+    border:2px solid var(--orange-d); padding:1px 6px; border-radius:3px; transform:rotate(-4deg); background:#fff;
+  }
+  .g6 .card h3{margin:0; font-family:'Oswald',sans-serif; font-weight:600; font-size:24px; text-transform:uppercase; line-height:1.1}
+  .g6 .card h3 small{display:block; font-size:13px; color:var(--orange-d); letter-spacing:1px}
+  .g6 .topic{font-family:'Courier Prime',monospace; font-weight:700; color:#3a3632}
+  .g6 .desc{
+    margin:10px 0 0; font-size:14px; background:var(--g6-note); padding:8px 10px; border-radius:3px;
+    box-shadow:0 1px 0 rgba(0,0,0,.06);
+  }
+  .g6 .go{color:var(--orange-d); font-family:'Oswald',sans-serif; font-weight:500; text-transform:uppercase; letter-spacing:.5px}
+
+  /* grado 7: terminal */
+  .grade.g7{
+    background:var(--g7-bg); color:#EDEDE8; border-radius:28px; padding:40px 32px 20px; margin-top:52px;
+  }
+  .grade.g7 .kicker{color:var(--orange)}
+  .grade.g7 h2{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:40px; color:#fff}
+  .grade.g7 .grade-head p{color:var(--g7-soft)}
+  .grade.g7 .group-title{color:var(--g7-soft); font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:.5px}
+  .g7 .card{
+    background:var(--g7-panel); border:1px solid var(--g7-line); border-radius:14px; padding:20px; color:#EDEDE8;
+  }
+  .g7 .card:hover,.g7 .card:focus-visible{border-color:var(--orange); box-shadow:0 0 0 1px var(--orange)}
+  .g7 .mono{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--orange); margin-bottom:12px; display:flex; justify-content:space-between}
+  .g7 .mono span:last-child{color:var(--g7-soft)}
+  .g7 .card h3{margin:0; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:23px; line-height:1.15; color:#fff}
+  .g7 .topic{color:#CFCFC8; font-weight:500}
+  .g7 .desc{margin:8px 0 0; font-size:14px; color:var(--g7-soft)}
+  .g7 .go{color:var(--orange); font-family:'JetBrains Mono',monospace; font-weight:600; font-size:13px}
+
+  .hidden{display:none !important}
+  .empty{
+    display:none; text-align:center; padding:56px 20px; color:var(--muted);
+    font-family:'Baloo 2',sans-serif; font-size:22px;
+  }
+  .empty.show{display:block}
+
+  footer{border-top:1px solid var(--line); padding:28px 0 40px; color:var(--muted); font-size:14px}
+  footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
+
+  @media (max-width:880px){
+    .hero{padding:36px 0 28px}
+    .hero .wrap{grid-template-columns:1fr; gap:28px}
+    .grade.g7{padding:32px 18px 12px; border-radius:20px}
+    .grade-head h2{font-size:32px !important}
+  }
+  @media (max-width:520px){
+    .wrap{padding:0 16px}
+    .door{grid-template-columns:60px 1fr; gap:14px}
+    .door .num{width:60px; height:60px; font-size:30px}
+    .door .count{grid-column:2; margin-top:-6px}
+    .hashtag{display:none}
+    .tabs{width:100%}
+    .tab{padding:8px 6px; flex:1; white-space:nowrap; font-size:14px}
+    .search{max-width:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important; scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true">IC</span>
+      <span class="brand-text">Instituto Caldas<small>Tecnología e Informática</small></span>
+    </a>
+    <span class="hashtag">#SoyCaldista</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow" id="total-label">Actividades de clase</span>
+      <h1>¿Qué misión te toca <em>hoy</em>?</h1>
+      <p class="lead">Aquí están todas las misiones y casos de Tecnología e Informática. Elige tu grado, abre la actividad y sigue las indicaciones de tu profe.</p>
+    </div>
+    <nav class="doors" aria-label="Elegir grado">
+      <button class="door g5" data-goto="5">
+        <span class="num">5°</span>
+        <span><span class="name">Exploradores Digitales</span><br><span class="series">Manual del Joven Explorador Digital</span></span>
+        <span class="count" data-count="5"></span>
+      </button>
+      <button class="door g6" data-goto="6">
+        <span class="num">6°</span>
+        <span><span class="name">Detectives Digitales</span><br><span class="series">Academia de Detectives Digitales</span></span>
+        <span class="count" data-count="6"></span>
+      </button>
+      <button class="door g7" data-goto="7">
+        <span class="num">7°</span>
+        <span><span class="name">Computer Systems</span><br><span class="series">Criptógrafos Digitales</span></span>
+        <span class="count" data-count="7"></span>
+      </button>
+    </nav>
+  </div>
+</section>
+
+<div class="controls">
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="Filtrar por grado">
+      <button class="tab" role="tab" data-filter="all" aria-selected="true">Todos</button>
+      <button class="tab" role="tab" data-filter="5" aria-selected="false">Grado 5°</button>
+      <button class="tab" role="tab" data-filter="6" aria-selected="false">Grado 6°</button>
+      <button class="tab" role="tab" data-filter="7" aria-selected="false">Grado 7°</button>
+    </div>
+    <label class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="q" placeholder="Buscar: binario, redes, Scratch…" aria-label="Buscar actividad">
+    </label>
+  </div>
+</div>
+
+<main>
+  <div class="wrap" id="content"></div>
+  <div class="wrap"><p class="empty" id="empty">No encontramos misiones con esa búsqueda. Prueba con otra palabra.</p></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Instituto Caldas · Tecnología e Informática</span>
+    <span>Grados 5°, 6° y 7°</span>
+  </div>
+</footer>
+
+<script>
+/* ===== Catálogo de actividades =====
+   Para agregar una actividad nueva, sube el .html al repositorio y añade una línea
+   en el grupo que corresponda. "file" debe ser el nombre exacto del archivo. */
+const GRADES = [
+  {
+    grade: 5, id: "grado-5",
+    kicker: "Grado 5° · Manual del Joven Explorador Digital",
+    title: "Exploradores Digitales",
+    intro: "Tres experiencias para conocer la tecnología, usarla con cuidado y crear una guía para los estudiantes de 3°.",
+    groups: [
+      { name: "Experiencia 1 · Exploradores Digitales", items: [
+        { n: 1, file: "Mision1_Formatos_Grado5.html", title: "Cada archivo tiene su traje", topic: "Formatos de archivo", desc: "Descubre qué es una extensión y con qué programa se abre cada archivo." },
+        { n: 2, file: "Mision2_Redes_Grado5.html", title: "¿Cómo viaja un mensaje?", topic: "Las redes", desc: "Wifi, router, internet y paquetes: los caminos de tus mensajes." },
+        { n: 3, file: "Mision3_Circuito_Grado5.html", title: "La red de la energía", topic: "Circuito eléctrico simple", desc: "Diseña tu primer circuito en el simulador Crocodile." }
+      ]},
+      { name: "Experiencia 2 · Guardianes Digitales", items: [
+        { n: 4, file: "Mision4_Guardianes_Grado5.html", title: "Cuido mi equipo, mi información y mi cuerpo", topic: "Uso seguro de dispositivos", desc: "Los tres escudos del guardián: equipo, datos y electricidad." },
+        { n: 5, file: "Mision5_Alerta_Grado5.html", title: "¡Alerta en la red!", topic: "Riesgos al navegar", desc: "Aprende a reconocer las trampas de internet, como el phishing." },
+        { n: 6, file: "Mision6_Verdad_Grado5.html", title: "Detectives de la verdad", topic: "Información confiable", desc: "¿Quién lo dice, cuándo y para qué? Comprueba antes de creer." }
+      ]},
+      { name: "Experiencia 3 · Ciudadanos Digitales", items: [
+        { n: 7, file: "Mision7_Plan_Grado5.html", title: "Planeo mi guía", topic: "Mi Guía de Buen Ciudadano Digital", desc: "Decide para quién es tu guía, qué secciones tendrá y su formato." },
+        { n: 8, file: "Mision8_Construyo_Grado5.html", title: "Construyo mi guía", topic: "Diseño, imágenes y créditos", desc: "Tu plan se convierte en una guía de verdad, página por página." },
+        { n: 9, file: "Mision9_Publico_Grado5.html", title: "Publico y presento mi guía", topic: "Feria de guías", desc: "Último retoque, exporta a PDF y comparte lo que aprendiste." }
+      ]}
+    ]
+  },
+  {
+    grade: 6, id: "grado-6",
+    kicker: "Grado 6° · Academia de Detectives Digitales",
+    title: "Expedientes abiertos",
+    intro: "Recluta: cada caso es una operación. Toma tu lupa, sigue las pistas y resuelve el expediente.",
+    groups: [
+      { name: "Casos de la academia", items: [
+        { n: 102, file: "Caso 102 · Operación Torre Abierta · Grado 6°.html", title: "Torre abierta", topic: "¿Quién vive dentro del gabinete?", desc: "Identifica cada pieza de la torre y dónde se conecta a la placa base." },
+        { n: 104, file: "Caso104_Operacion_Procesador_6.html", title: "Procesador", topic: "El viaje secreto de una instrucción", desc: "Sigue la pista a un dato cada vez que haces clic." },
+        { n: 105, file: "Caso 105 · Operación Escudo Digital · Grado 6°.html", title: "Escudo digital", topic: "¿Quién quiere atacar tu información?", desc: "Qué debemos proteger y quiénes intentan atacarlo." },
+        { n: 106, file: "Caso 106 · Operación Bus de Datos (Scratch) · Grado 6°.html", title: "Bus de datos", topic: "Resuelve el caso en Scratch", desc: "Rescata un dato atrapado usando el pensamiento computacional." },
+        { n: 107, file: "Caso 107 · Operación Red Segura · Grado 6°.html", title: "Red segura", topic: "Riesgos que atacan a las personas", desc: "Reconoce señales de riesgo, cuídate y pide ayuda." }
+      ]}
+    ]
+  },
+  {
+    grade: 7, id: "grado-7",
+    kicker: "Grado 7° · IC Computer Systems",
+    title: "Computer Systems",
+    intro: "Criptógrafo Digital: aprende el idioma de las máquinas, del bit a Python en la micro:bit.",
+    groups: [
+      { name: "Experiencia 1", items: [
+        { n: 1, file: "Mision1_HuellaDigital_Grado7.html", title: "Digital Footprint", topic: "El rastro que dejas en la red", desc: "Rastrea tu huella digital antes de que otros lo hagan." },
+        { n: 2, file: "Mision2_Binario_Grado7.html", title: "Binary Code", topic: "El idioma de dos símbolos", desc: "Encendido y apagado: aprende a hablar en código binario." },
+        { n: 3, file: "Mision3_EPS_microbit_Grado7.html", title: "Entrada, proceso y salida", topic: "La micro:bit", desc: "Por dónde entran, se transforman y salen los datos." }
+      ]},
+      { name: "Experiencia 2 · Entre bits", items: [
+        { n: 4, file: "Mision4_TraductorBinario_Grado7.html", title: "Traductor binario", topic: "Decimal, binario y ASCII", desc: "Traduce números y letras, y compruébalo con Python." },
+        { n: 5, file: "Mision5_PythonMicrobit_Grado7.html", title: "Python en la micro:bit", topic: "Mi primer termómetro", desc: "Tus primeras líneas de Python para medir la temperatura." }
+      ]}
+    ]
+  }
+];
+
+const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const href = f => './' + encodeURIComponent(f);
+const pad = n => String(n).padStart(2, '0');
+
+function card(g, it){
+  const search = [it.title, it.topic, it.desc, 'grado ' + g, g === 6 ? 'caso ' + it.n : 'misión ' + it.n].join(' ');
+  let inner;
+  if (g === 5){
+    inner = `<span class="badge">M${it.n}</span>
+      <h3>${esc(it.title)}</h3><p class="topic">${esc(it.topic)}</p><p class="desc">${esc(it.desc)}</p>
+      <span class="go">Abrir misión ${arrow}</span>`;
+  } else if (g === 6){
+    inner = `<div class="case-no"><span>CASE No: <b>${it.n}</b></span><span class="stamp">PRIORITY: HIGH</span></div>
+      <h3><small>Operación</small>${esc(it.title)}</h3><p class="topic">${esc(it.topic)}</p><p class="desc">${esc(it.desc)}</p>
+      <span class="go">Abrir expediente ${arrow}</span>`;
+  } else {
+    inner = `<div class="mono"><span>// MISIÓN_${pad(it.n)}</span><span>${it.n.toString(2).padStart(4,'0')}</span></div>
+      <h3>${esc(it.title)}</h3><p class="topic">${esc(it.topic)}</p><p class="desc">${esc(it.desc)}</p>
+      <span class="go">&gt; iniciar_misión ${arrow}</span>`;
+  }
+  return `<a class="card" href="${href(it.file)}" data-search="${esc(search.toLowerCase())}">${inner}</a>`;
+}
+
+function render(){
+  const root = document.getElementById('content');
+  let total = 0;
+  root.innerHTML = GRADES.map(G => {
+    const count = G.groups.reduce((a, gr) => a + gr.items.length, 0);
+    total += count;
+    const label = G.grade === 6 ? (count === 1 ? 'caso' : 'casos') : (count === 1 ? 'misión' : 'misiones');
+    document.querySelectorAll(`[data-count="${G.grade}"]`).forEach(el => el.textContent = `${count} ${label}`);
+    return `<section class="grade g${G.grade}" id="${G.id}" data-grade="${G.grade}">
+      <div class="grade-head"><div>
+        <div class="kicker">${esc(G.kicker)}</div>
+        <h2>${esc(G.title)}</h2>
+        <p>${esc(G.intro)}</p>
+      </div></div>
+      ${G.groups.map(gr => `<div class="group">
+        <h3 class="group-title">${esc(gr.name)}</h3>
+        <div class="grid">${gr.items.map(it => card(G.grade, it)).join('')}</div>
+      </div>`).join('')}
+    </section>`;
+  }).join('');
+  document.getElementById('total-label').textContent = `${total} actividades · grados 5°, 6° y 7°`;
+}
+
+let current = 'all';
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+function apply(){
+  const q = norm(document.getElementById('q').value.trim());
+  let visible = 0;
+  document.querySelectorAll('.grade').forEach(sec => {
+    const gradeOk = current === 'all' || sec.dataset.grade === current;
+    let secVisible = 0;
+    sec.querySelectorAll('.group').forEach(grp => {
+      let grpVisible = 0;
+      grp.querySelectorAll('.card').forEach(c => {
+        const ok = gradeOk && (!q || norm(c.dataset.search).includes(q));
+        c.classList.toggle('hidden', !ok);
+        if (ok) grpVisible++;
+      });
+      grp.classList.toggle('hidden', grpVisible === 0);
+      secVisible += grpVisible;
+    });
+    sec.classList.toggle('hidden', secVisible === 0);
+    visible += secVisible;
+  });
+  document.getElementById('empty').classList.toggle('show', visible === 0);
+  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.filter === current)));
+}
+
+function setGrade(g, scroll){
+  current = g;
+  try { localStorage.setItem('icaldas-grado', g); } catch(e) {}
+  try { history.replaceState(null, '', g === 'all' ? location.pathname : '#grado-' + g); } catch(e) {}
+  apply();
+  if (scroll) document.querySelector('.controls').scrollIntoView({behavior:'smooth'});
+}
+
+render();
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => setGrade(t.dataset.filter, false)));
+document.querySelectorAll('.door').forEach(d => d.addEventListener('click', () => setGrade(d.dataset.goto, true)));
+document.getElementById('q').addEventListener('input', apply);
+
+/* Enlace directo por grado: index.html#grado-6 abre solo ese grado */
+const m = location.hash.match(/^#grado-([567])$/);
+if (m) { setGrade(m[1], false); document.querySelector('.controls').scrollIntoView(); }
+else {
+  let saved = null;
+  try { saved = localStorage.getItem('icaldas-grado'); } catch(e) {}
+  setGrade(saved && /^(all|5|6|7)$/.test(saved) ? saved : 'all', false);
+}
+</script>
+</body>
+</html>
